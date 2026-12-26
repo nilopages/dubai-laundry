@@ -109,3 +109,15 @@ footer { border-top:1px solid var(--line); color:var(--muted); padding:15px 0 24
 @media(max-width:480px){.hero img {width:76px;height:76px;align-self:start;margin-top:26px;} .hero{gap:14px;} }
 .plans li {display:flex;flex-direction:column;gap:5px;} .plans strong {font-size:20px;color:var(--red);} .plans {margin-bottom:12px;} .map {margin-top:10px;}
 :root {background:#f3f8f7;color:#152c39;} .site {--red:#074482;--muted:#405760;--line:#b9d0cd;} .hero img {border-radius:18px;} .button {background:#206b27;} .services li {background:#fff;}
+
+/* hero: logo in its own column, text never wraps around it */
+@media (min-width:481px){
+  .hero{ grid-template-columns:minmax(0,1fr) 136px; align-items:start; gap:28px; }
+  .hero .intro{ grid-column:1; grid-row:1; min-width:0; }
+  .hero img{ grid-column:2; grid-row:1; width:136px; height:136px; margin:0; align-self:start; }
+}
+@media (max-width:480px){
+  .hero{ display:grid; grid-template-columns:1fr; gap:16px; align-items:start; }
+  .hero img{ grid-column:1; grid-row:1; width:88px; height:88px; margin:0; }
+  .hero .intro{ grid-column:1; grid-row:2; min-width:0; }
+}
